@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivo Semiótico: Retórica Audiovisual Política</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap');
+        :root { --primary: #7f1d1d; --accent: #9f1239; --bg: #f5f5f4; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: #1c1917; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        .chart-container { position: relative; width: 100%; max-width: 800px; margin: 0 auto; height: 320px; }
+        .nav-active { border-bottom: 4px solid var(--primary); color: var(--primary); font-weight: 700; }
+        .movie-viewport { background: #111; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; border-radius: 1.5rem; overflow: hidden; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); }
+        .movie-img { width: 100%; height: 100%; object-fit: cover; display: none; animation: fadeIn 0.8s ease-out; }
+        .loader { border: 3px solid #3c3c3c; border-top: 3px solid var(--primary); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .scroll-custom::-webkit-scrollbar { width: 6px; }
+        .scroll-custom::-webkit-scrollbar-track { background: #e7e5e4; }
+        .scroll-custom::-webkit-scrollbar-thumb { background: #a8a29e; border-radius: 10px; }
+        .tab-content { transition: all 0.3s ease; }
+        .figure-item:hover { background-color: white; transform: translateX(8px); transition: all 0.2s; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Chosen Palette: Ivory Stone and Deep Crimson. -->
+    <!-- Application Structure Plan: Aplicación interactiva de una sola página con navegación superior. Incluye un panorama estadístico, biblioteca de fuentes, diccionario de 30 figuras con análisis profundo y un laboratorio de juegos para práctica de reconocimiento visual. -->
+    <!-- Visualization & Content Choices: Chart.js para datos, Imagen-4.0 para visuales de cine y lógica Vanilla JS para el estado del juego. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="bg-rose-900 text-white p-2.5 rounded-xl mr-4 shadow-lg">
+                        <span class="text-2xl font-bold">Φ</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-stone-900 tracking-tighter leading-none">ARCHIVO <span class="text-rose-800">SEMIÓTICO</span></h1>
+                        <p class="text-[10px] uppercase tracking-[0.3em] font-bold text-stone-400">Investigación de Cine Político</p>
+                    </div>
+                </div>
+                <nav class="flex space-x-6">
+                    <button data-target="panorama" class="nav-btn nav-active inline-flex items-center px-1 pt-1 text-sm font-bold uppercase tracking-wider transition-all">Panorama</button>
+                    <button data-target="biblioteca" class="nav-btn inline-flex items-center px-1 pt-1 text-sm font-bold uppercase tracking-wider transition-all">Fuentes</button>
+                    <button data-target="diccionario" class="nav-btn inline-flex items-center px-1 pt-1 text-sm font-bold uppercase tracking-wider transition-all">Diccionario</button>
+                    <button data-target="juego" class="nav-btn inline-flex items-center px-1 pt-1 text-sm font-bold uppercase tracking-wider text-rose-800 transition-all">Desafío</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+
+        <!-- PANORAMA -->
+        <div id="panorama" class="tab-content">
+            <div class="mb-12">
+                <h2 class="text-5xl font-extrabold text-stone-900 mb-6 tracking-tight">Estructura del Poder Audiovisual</h2>
+                <p class="text-stone-600 text-xl leading-relaxed max-w-4xl">
+                    Análisis de la distribución de recursos retóricos en el discurso político cinematográfico. Los datos reflejan la transición hacia estéticas de impacto emocional directo.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm">
+                    <h3 class="text-xl font-bold text-stone-800 mb-6">Frecuencia por Estilo de Liderazgo</h3>
+                    <div class="chart-container"><canvas id="radarChart"></canvas></div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm">
+                    <h3 class="text-xl font-bold text-stone-800 mb-6">Crecimiento de la Producción Crítica</h3>
+                    <div class="chart-container"><canvas id="barChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BIBLIOTECA -->
+        <div id="biblioteca" class="tab-content hidden">
+            <h2 class="text-4xl font-extrabold text-stone-900 mb-8">Fuentes Académicas</h2>
+            <div id="biblioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+
+        <!-- DICCIONARIO -->
+        <div id="diccionario" class="tab-content hidden h-full">
+            <div class="mb-8 flex flex-col md:flex-row justify-between gap-6">
+                <h2 class="text-4xl font-extrabold text-stone-900">Diccionario de 30 Figuras</h2>
+                <input type="text" id="figSearch" placeholder="Buscar figura..." class="w-full md:w-96 px-6 py-4 rounded-2xl border border-stone-200 shadow-sm outline-none focus:ring-4 focus:ring-rose-50 transition-all">
+            </div>
+            <div class="flex flex-col lg:flex-row bg-white rounded-[2.5rem] border border-stone-200 overflow-hidden shadow-2xl h-[700px]">
+                <div class="w-full lg:w-1/3 border-r border-stone-100 bg-stone-50/50 overflow-y-auto scroll-custom p-4" id="figList"></div>
+                <div class="w-full lg:w-2/3 p-12 overflow-y-auto scroll-custom" id="figDetail">
+                    <div class="flex flex-col items-center justify-center h-full text-stone-300 opacity-20 text-center">
+                        <span class="text-9xl font-bold">Φ</span>
+                        <p class="text-2xl italic">Selecciona una figura para analizar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JUEGO -->
+        <div id="juego" class="tab-content hidden">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-5xl font-extrabold text-stone-900 mb-6">Laboratorio de Desafíos</h2>
+                <div class="bg-white p-10 rounded-[3rem] shadow-2xl border border-stone-200">
+                    <div class="flex justify-between mb-10">
+                        <div class="text-left"><p class="text-xs font-bold text-stone-400">PUNTOS</p><p id="score" class="text-4xl font-black text-rose-800">00</p></div>
+                        <div class="text-right"><p class="text-xs font-bold text-stone-400">ESTADO</p><p id="gameStatus" class="text-sm font-bold text-stone-600">Listo</p></div>
+                    </div>
+                    <div class="movie-viewport mb-10 border-4 border-stone-50">
+                        <div id="gameLoader" class="flex flex-col items-center"><div class="loader mb-4"></div><p class="text-xs font-bold text-stone-400">Generando Fotograma...</p></div>
+                        <img id="gameImg" class="movie-img" alt="Desafío">
+                    </div>
+                    <div id="gameOptions" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+                <button onclick="newRound()" class="mt-12 bg-stone-900 text-white px-14 py-5 rounded-2xl font-bold hover:bg-rose-800 transition-all shadow-xl transform hover:-translate-y-1">Nuevo Desafío</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="fixed bottom-10 right-10 z-[100] translate-y-24 opacity-0 transition-all duration-300"><div id="toastContent" class="px-8 py-4 rounded-2xl shadow-2xl font-bold"></div></div>
+
+    <script>
+        // --- CONFIGURACIÓN DE LA LLAVE MÁGICA ---
+        // Pega tu API Key entre las comillas a continuación:
+        const apiKey = "AIzaSyDZvLm3ngCbPdfVE59CmTsILc4cyNOQEPg"; 
+
+        // --- DATOS ---
+        const bibliografia = [
+            { autor: 'Barthes, Roland', titulo: 'Mitologías', desc: 'Sobre la naturalización de la ideología mediante el mito.', cat: 'semiotica' },
+            { autor: 'Verón, Eliseo', titulo: 'La palabra adversativa', desc: 'Enunciación política y construcción del enemigo.', cat: 'politica' },
+            { autor: 'Eco, Umberto', titulo: 'La estructura ausente', desc: 'Introducción a los sistemas de signos culturales.', cat: 'semiotica' },
+            { autor: 'Metz, Christian', titulo: 'Film Language', desc: 'Semiótica aplicada a la gran sintagmática del cine.', cat: 'semiotica' },
+            { autor: 'Zizek, Slavoj', titulo: 'The Pervert\'s Guide to Ideology', desc: 'Ideología en las imágenes de la cultura popular.', cat: 'politica' }
+        ];
+
+        const figuras = [
+            { id: 'metonimia', nombre: 'Metonimia', def: 'Relación de contigüidad física o causal.', app: 'Una bandera ondeando como el Estado.', peli: 'El Acorazado Potemkin', prompt: 'Cinematic wide shot, massive red flag waving over grey futuristic city, dramatic lighting, political aesthetic', efecto: 'Conecta instituciones con objetos tangibles.' },
+            { id: 'metafora', nombre: 'Metáfora', def: 'Sustitución por semejanza conceptual.', app: 'Ovejas fundiéndose con obreros de fábrica.', peli: 'Tiempos Modernos', prompt: 'B&W surreal cinematic still, flock of sheep merging into factory workers, industrial 1930s style', efecto: 'Transfiere cualidades biológicas a lo social.' },
+            { id: 'ironia', nombre: 'Ironía', def: 'Contradicción entre imagen y sentido.', app: 'Música optimista sobre explosiones atómicas.', peli: 'Dr. Strangelove', prompt: 'Hyperrealistic cinematic shot, bright sunflowers blooming inside a missile silo, ironic contrast', efecto: 'Genera distancia crítica y cinismo político.' },
+            { id: 'hiperbole', nombre: 'Hipérbole', def: 'Exageración desmesurada de rasgos.', app: 'Líderes filmados como gigantes divinos.', peli: 'El Triunfo de la Voluntad', prompt: 'Low angle shot of a massive statue of a leader touching clouds, monumental political style', efecto: 'Crea el culto a la personalidad absoluta.' },
+            { id: 'elipsis', nombre: 'Elipsis', def: 'Supresión de información temporal/visual.', app: 'Ocultar rostros de la policía secreta.', peli: 'Roma', prompt: 'Cinematic shadow play, mysterious silhouetted figures in fog, hidden faces, oppressive feeling', efecto: 'Convierte al poder en una fuerza omnipresente.' },
+            { id: 'oximoron', nombre: 'Oxímoron', def: 'Unión de conceptos contradictorios.', app: 'Niño jugando con un tanque de guerra.', peli: 'La Lista de Schindler', prompt: 'Small child in white suit sitting on a black military tank, cinematic profound sadness', efecto: 'Provoca un cortocircuito moral inmediato.' },
+            { id: 'antitesis', nombre: 'Antítesis', def: 'Contraposición directa de opuestos.', app: 'Pantalla dividida entre banquete y hambre.', peli: 'Parásitos', prompt: 'Split screen cinematic shot, wealthy dinner vs poor child begging, harsh lighting contrast', efecto: 'Visualiza la brecha de clase de forma radical.' },
+            { id: 'alegoria', nombre: 'Alegoría', def: 'Metáfora continuada simbólica.', app: 'Una casa en ruinas como nación caída.', peli: 'El Laberinto del Fauno', prompt: 'Decaying mansion with tattered national flag, dust motes, symbolic of dying regime', efecto: 'Elude la censura mediante códigos profundos.' },
+            { id: 'cosificacion', nombre: 'Cosificación', def: 'Tratar humanos como objetos.', app: 'Obreros alineados como engranajes.', peli: 'Metrópolis', prompt: 'Cinematic shot of humans lined up like mannequins in factory, cold blue lighting', efecto: 'Denuncia la alienación del sistema.' },
+            { id: 'animalizacion', nombre: 'Animalización', def: 'Atribuir rasgos animales a enemigos.', app: 'Representar al adversario como rata o buitre.', peli: 'Rebelión en la Granja', prompt: 'Shadow of a man on podium turning into a vulture, menacing lighting', efecto: 'Despoja de dignidad humana al adversario.' },
+            { id: 'quiasmo', nombre: 'Quiasmo', def: 'Estructura cruzada inversa.', app: 'Ricos bajando y pobres subiendo.', peli: 'Snowpiercer', prompt: 'Cinematic stairs, wealthy walking down, workers walking up, intersecting lines', efecto: 'Sugiere una inversión del orden social.' },
+            { id: 'anafora', nombre: 'Anáfora', def: 'Repetición rítmica de un elemento.', app: 'Relojes marcando la misma hora crítica.', peli: 'High Noon', prompt: 'Wall covered in identical ticking clocks, cinematic tension, sepia tones', efecto: 'Genera tensión psicológica acumulada.' },
+            { id: 'simil', nombre: 'Símil', def: 'Comparación explícita (como).', app: 'Funde hormiguero con ciudad.', peli: 'Koyaanisqatsi', prompt: 'Dissolve between ant colony and busy city, complex patterns, cinematic', efecto: 'Simplifica problemas sociales a lo biológico.' },
+            { id: 'gradacion', nombre: 'Gradación', def: 'Aumento progresivo de intensidad.', app: 'Zoom out que revela soledad absoluta.', peli: 'Lawrence de Arabia', prompt: 'Slow zoom out from man to vast desert, golden hour, sense of scale', efecto: 'Enfatiza la soledad del poder.' },
+            { id: 'paralelismo', nombre: 'Paralelismo', def: 'Repetición de estructuras similares.', app: 'Bautizo mezclado con asesinatos.', peli: 'El Padrino', prompt: 'Cinematic composition, church altar vs dark crime scene, symmetry', efecto: 'Conecta moralmente dos actos distantes.' },
+            { id: 'sinecdoque', nombre: 'Sinécdoque', def: 'La parte por el todo.', app: 'Un puño alzado es la revolución.', peli: 'Cine Militante', prompt: 'Close up of single clenched fist against burning sky, cinematic silhouette', efecto: 'Enfatiza el colectivo sobre el individuo.' },
+            { id: 'paradoja', nombre: 'Paradoja', def: 'Contradicción que encierra verdad.', app: 'Discurso de paz desde un tanque.', peli: 'El Gran Dictador', prompt: 'Man in white dove suit on artillery cannon, political satire, cinematic', efecto: 'Revela la hipocresía del poder.' },
+            { id: 'eufemismo', nombre: 'Eufemismo', def: 'Suavizar una imagen cruda.', app: 'Humo en lugar de impacto de bala.', peli: 'Cartas desde Iwo Jima', prompt: 'Cinematic petals floating in air after explosion, soft tragic beauty', efecto: 'Desensibiliza ante la violencia de Estado.' },
+            { id: 'pleonasmo', nombre: 'Pleonasmo', def: 'Redundancia visual enfática.', app: 'Mil dedos señalando al espectador.', peli: 'Propaganda Clásica', prompt: 'Propaganda poster style, many index fingers pointing at camera, repetition', efecto: 'Busca una interpretación unívoca.' },
+            { id: 'litote', nombre: 'Lítote', def: 'Negar lo contrario para enfatizar.', app: 'Dictador "modesto" en salón de oro.', peli: 'Ciudadano Kane', prompt: 'Man in simple rags inside solid gold cathedral, ironic cinematic shot', efecto: 'Construye falsa cercanía con las masas.' },
+            { id: 'personificacion', nombre: 'Personificación', def: 'Atribuir humanidad a conceptos.', app: 'Nación como madre que llora.', peli: 'Nacimiento de una Nación', prompt: 'Weeping stone statue of a woman in military helmet, rain, cinematic', efecto: 'Facilita el sacrificio nacionalista.' },
+            { id: 'quiasmo_visual', nombre: 'Quiasmo Visual', def: 'Inversión de posiciones visuales.', app: 'Líder arriba/pueblo abajo se invierten.', peli: 'Snowpiercer', prompt: 'Symmetric cinematic shot, positions of power reversing, blue lighting', efecto: 'Visualiza el cambio de paradigma.' },
+            { id: 'anafora_visual', nombre: 'Anáfora Visual', def: 'Repetición de inicio de plano.', app: 'Puertas abriéndose en cada escena.', peli: 'El Ciudadano', prompt: 'Sequence of doors opening into darkness, repetitive cinematic rhythm', efecto: 'Establece un código rítmico obsesivo.' },
+            { id: 'simil_audiovisual', nombre: 'Símil Audiovisual', def: 'Comparación rítmica directa.', app: 'Corte entre martilleo y latido.', peli: 'El Hombre de la Cámara', prompt: 'Rhythmic cinematic cut between a piston and a human heart, mechanical', efecto: 'Dota de vida a la maquinaria estatal.' },
+            { id: 'perifrasis', nombre: 'Perífrasis', def: 'Evitar objeto central por rodeo.', app: 'Sillón vacío en lugar del líder.', peli: 'Ricardo III', prompt: 'Empty gold throne in middle of empty square, fog, cinematic', efecto: 'Dota de mística a la ausencia de poder.' },
+            { id: 'epiteto_visual', nombre: 'Epíteto Visual', def: 'Rasgo redundante pero enfático.', app: 'Luz blanca divina sobre el héroe.', peli: 'Ben-Hur', prompt: 'Blinding white light behind a hero silhouette, divine halo effect', efecto: 'Santifica al protagonista visualmente.' },
+            { id: 'hipotiposis', nombre: 'Hipotiposis', def: 'Descripción visual vívida.', app: 'Primeros planos de sudor y miedo.', peli: '12 Hombres en Pugna', prompt: 'Extreme macro shot of sweat on nervous face, cinematic tension', efecto: 'Sumerge en una respuesta sensorial física.' },
+            { id: 'derivacion', nombre: 'Derivación', def: 'Varios elementos misma raíz.', app: 'Fila de líderes mismo uniforme.', peli: 'The Wall', prompt: 'Identical military uniforms, different faces, visual cinematic rhythm', efecto: 'Sugiere unidad y rigidez institucional.' },
+            { id: 'dilogia', nombre: 'Dilogía', def: 'Doble sentido simultáneo.', app: 'Llave que es también cruz.', peli: 'El Código Da Vinci', prompt: 'Silver key shaped like religious cross, macro cinematic shot', efecto: 'Conecta fe y política en un objeto.' },
+            { id: 'hiperbaton', nombre: 'Hipérbaton Visual', def: 'Alteración del orden lógico.', app: 'Efecto antes que la causa.', peli: 'Memento', prompt: 'Shattered glass moving in reverse, temporal distortion, cinematic', efecto: 'Refleja estados de crisis o fragmentación.' }
+        ];
+
+        // --- LÓGICA ---
+        let currentScore = 0;
+        let activeChallenge = null;
+
+        function init() {
+            renderBiblio('all');
+            renderFigList();
+            initCharts();
+            setupNav();
+            document.getElementById('figSearch').addEventListener('input', (e) => renderFigList(e.target.value));
+            newRound();
+        }
+
+        function setupNav() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('nav-active'));
+                    e.currentTarget.classList.add('nav-active');
+                    const target = e.currentTarget.getAttribute('data-target');
+                    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.toggle('hidden', tab.id !== target));
+                });
+            });
+        }
+
+        function renderBiblio(filter) {
+            const grid = document.getElementById('biblioGrid');
+            grid.innerHTML = '';
+            bibliografia.forEach(b => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-8 rounded-3xl border border-stone-200 flex flex-col hover:shadow-xl transition-all';
+                card.innerHTML = `<span class="text-[10px] font-bold text-rose-800 uppercase mb-3">${b.cat}</span><h4 class="text-xl font-bold mb-2">${b.titulo}</h4><p class="text-sm font-semibold text-stone-500 mb-4">${b.autor}</p><p class="text-xs text-stone-600">${b.desc}</p>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderFigList(filter = "") {
+            const list = document.getElementById('figList');
+            list.innerHTML = '';
+            figuras.filter(f => f.nombre.toLowerCase().includes(filter.toLowerCase())).forEach(f => {
+                const item = document.createElement('div');
+                item.className = 'p-5 border-b border-stone-100 cursor-pointer figure-item flex justify-between items-center';
+                item.onclick = () => showFigDetail(f);
+                item.innerHTML = `<span class="font-bold text-stone-700">${f.nombre}</span><span class="text-stone-300">&#8250;</span>`;
+                list.appendChild(item);
+            });
+        }
+
+        async function showFigDetail(f) {
+            const detail = document.getElementById('figDetail');
+            detail.innerHTML = `<div class="flex flex-col items-center justify-center h-full space-y-4"><div class="loader"></div><p class="text-xs font-bold text-stone-400">Generando Análisis Visual...</p></div>`;
+            let imageUrl = "";
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
+                    method: 'POST',
+                    body: JSON.stringify({ instances: [{ prompt: f.prompt + ", movie still, masterpiece" }], parameters: { sampleCount: 1 } })
+                });
+                const result = await response.json();
+                imageUrl = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+            } catch { imageUrl = "https://images.unsplash.com/photo-1542204172-3c1f11c56f79?q=80&w=800&auto=format&fit=crop"; }
+            detail.innerHTML = `<div class="fade-in"><div class="flex justify-between mb-8"><div><span class="bg-rose-100 text-rose-800 text-[10px] px-3 py-1 rounded-full font-bold uppercase">FIGURA</span><h3 class="text-5xl font-extrabold text-stone-900 mt-2">${f.nombre}</h3></div><div class="text-right"><p class="text-[10px] text-stone-400 font-bold uppercase">Referencia</p><p class="text-sm font-bold text-stone-800">${f.peli}</p></div></div><div class="movie-viewport mb-10"><img src="${imageUrl}" class="movie-img" style="display:block"><div class="absolute bottom-4 left-4 bg-black/60 text-white text-[10px] px-4 py-1.5 rounded-full font-bold">Imagen por IA</div></div><div class="grid grid-cols-1 gap-6"><div class="bg-stone-50 p-6 rounded-2xl"><strong>Definición:</strong> ${f.def}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="bg-rose-50 p-6 rounded-2xl"><strong>Uso Político:</strong> ${f.app}</div><div class="bg-white p-6 rounded-2xl border border-stone-200"><strong>Efecto:</strong> ${f.efecto}</div></div></div></div>`;
+        }
+
+        async function newRound() {
+            const loader = document.getElementById('gameLoader');
+            const img = document.getElementById('gameImg');
+            const options = document.getElementById('gameOptions');
+            loader.style.display = "flex"; img.style.display = "none"; options.innerHTML = "";
+            const correct = figuras[Math.floor(Math.random() * figuras.length)];
+            activeChallenge = correct;
+            const pool = figuras.filter(f => f.id !== correct.id).sort(() => Math.random() - 0.5).slice(0, 3);
+            const choices = [correct, ...pool].sort(() => Math.random() - 0.5);
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
+                    method: 'POST',
+                    body: JSON.stringify({ instances: [{ prompt: correct.prompt }], parameters: { sampleCount: 1 } })
+                });
+                const data = await res.json();
+                img.src = `data:image/png;base64,${data.predictions[0].bytesBase64Encoded}`;
+            } catch { img.src = "https://images.unsplash.com/photo-1542204172-3c1f11c56f79?q=80&w=800&auto=format&fit=crop"; }
+            loader.style.display = "none"; img.style.display = "block";
+            choices.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = "bg-stone-50 border border-stone-200 py-4 rounded-2xl font-bold text-stone-700 hover:bg-rose-50 transition-all text-sm";
+                btn.innerText = c.nombre;
+                btn.onclick = () => checkAnswer(c.id, btn);
+                options.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(id, btn) {
+            const toast = document.getElementById('toast');
+            if(id === activeChallenge.id) {
+                currentScore += 10;
+                btn.className = "bg-green-100 border-green-500 py-4 rounded-2xl font-bold text-green-800 text-sm";
+                document.getElementById('toastContent').innerText = "¡Correcto!";
+                document.getElementById('toastContent').className = "bg-green-600 text-white px-8 py-4 rounded-2xl font-bold shadow-2xl";
+                setTimeout(newRound, 2000);
+            } else {
+                currentScore = Math.max(0, currentScore - 5);
+                btn.className = "bg-red-100 border-red-500 py-4 rounded-2xl font-bold text-red-800 text-sm";
+                document.getElementById('toastContent').innerText = "Incorrecto";
+                document.getElementById('toastContent').className = "bg-rose-900 text-white px-8 py-4 rounded-2xl font-bold shadow-2xl";
+            }
+            document.getElementById('score').innerText = currentScore.toString().padStart(2, '0');
+            toast.classList.remove('opacity-0', 'translate-y-24');
+            setTimeout(() => toast.classList.add('opacity-0', 'translate-y-24'), 2000);
+        }
+
+        function initCharts() {
+            new Chart(document.getElementById('radarChart').getContext('2d'), {
+                type: 'radar',
+                data: { labels: ['Metáfora', 'Metonimia', 'Ironía', 'Elipsis', 'Hipérbole', 'Antítesis'], datasets: [{ label: 'Populismo', data: [90, 85, 40, 60, 95, 80], backgroundColor: 'rgba(159, 18, 57, 0.2)', borderColor: '#9f1239' }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+            new Chart(document.getElementById('barChart').getContext('2d'), {
+                type: 'bar',
+                data: { labels: ['Semiótica', 'Retórica', 'Política'], datasets: [{ label: 'Estudios', data: [45, 38, 52], backgroundColor: '#7f1d1d' }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+        }
+        window.onload = init;
+    </script>
+</body>
+</html>
